@@ -71,10 +71,15 @@ export default function DoctorsSection({
                         {doc.name}
                       </h3>
                       <p className="text-xs sm:text-sm font-bold text-[#7B1123]">
-                        {doc.specialty}
+                        {doc.title}
                       </p>
-                      <p className="text-[11px] text-stone-400 font-medium">
+                      <p className="text-[11px] text-stone-500 font-semibold">
                         {doc.qualification}
+                        {doc.registrationNumber && (
+                          <span className="text-stone-400 font-medium">
+                            {' '}&middot; Reg. No. ({doc.registrationNumber})
+                          </span>
+                        )}
                       </p>
                     </div>
                   </div>
@@ -98,9 +103,13 @@ export default function DoctorsSection({
                       Consultation
                     </span>
                     <span className="font-funky font-extrabold text-base text-stone-950">
-                      {selectedCurrency === 'USD'
-                        ? `$${doc.consultationFeeUSD}`
-                        : `₹${doc.consultationFeeINR}`}
+                      {selectedCurrency === 'INR'
+                        ? `₹${doc.consultationFeeINR}`
+                        : selectedCurrency === 'GBP'
+                        ? `£${Math.round(doc.consultationFeeUSD * 0.79)}`
+                        : selectedCurrency === 'EUR'
+                        ? `€${Math.round(doc.consultationFeeUSD * 0.92)}`
+                        : `$${doc.consultationFeeUSD}`}
                     </span>
                   </div>
 

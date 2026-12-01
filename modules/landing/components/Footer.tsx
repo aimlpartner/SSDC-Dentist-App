@@ -64,14 +64,23 @@ export default function Footer({
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 text-xs sm:text-sm">
           {/* Brand */}
           <div className="space-y-3">
-            <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-[#7B1123] text-white flex items-center justify-center font-funky font-extrabold text-lg">
-                S
+            <div className="flex items-center gap-3">
+              <img
+                src="/images/clinic/ssdc%20logo.jpg"
+                alt="SSDC — Sapna Saurabh Dental Clinic"
+                className="w-12 h-12 rounded-xl object-cover border border-stone-200 bg-white shadow-xs shrink-0"
+              />
+              <div className="leading-tight">
+                <span className="font-funky font-extrabold text-2xl text-[#7B1123] block">
+                  SSDC
+                </span>
+                <span className="text-[11px] font-semibold text-stone-500 block">
+                  Sapna Saurabh Dental Clinic
+                </span>
               </div>
-              <span className="font-funky font-extrabold text-2xl text-[#7B1123]">SSDC</span>
             </div>
             <p className="text-stone-500 leading-relaxed">
-              Healthy Smile....Forever — landmark oral health care in Agra combining advanced expertise, modern technology, and gentle personal care.
+              Healthy smiles forever &mdash; trusted dental care in Agra combining clinical precision, in-house digital X-ray, and gentle personal care.
             </p>
             <div className="flex items-center gap-1.5 text-xs font-bold text-[#7B1123]">
               <ShieldCheck className="w-4 h-4 text-[#D4AF37]" />

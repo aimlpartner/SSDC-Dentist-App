@@ -144,22 +144,22 @@ export default function HeroSection({
             </g>
           </svg>
 
-          {/* Clean Circular Clinic Consultation Medallion */}
+          {/* Clean Circular Happy Patient Chairside Medallion */}
           <motion.div
             style={{ x: medallionX, y: medallionY }}
             className="absolute -bottom-5 -right-8 w-24 xl:w-28 h-24 xl:h-28 rounded-full overflow-hidden border-4 border-white shadow-xl"
           >
             <img
-              src="/images/clinic/consultation.jpg"
-              alt="SSDC Agra consultation"
-              className="w-full h-full object-cover object-center"
+              src="/images/clinic/ssdc1.jpeg"
+              alt="Happy patient in the chair with Dr. Sapna at SSDC Agra"
+              className="w-full h-full object-cover object-[50%_22%]"
             />
           </motion.div>
         </div>
       </motion.div>
 
       {/* ===================================================================== */}
-      {/* RIGHT SURROUNDING VISUAL: Clean Sculpted Operatory Arch + Agra View   */}
+      {/* RIGHT SURROUNDING VISUAL: Clean Sculpted Operatory Arch + Chair Care  */}
       {/* ===================================================================== */}
       <motion.div
         style={{ x: rightArchX, y: rightArchY }}
@@ -192,7 +192,7 @@ export default function HeroSection({
             </defs>
             <g clipPath="url(#rightClinicArchClip)">
               <image
-                href="/images/clinic/operatory.jpg"
+                href="/images/clinic/ssdc.jpeg"
                 width="260"
                 height="400"
                 preserveAspectRatio="xMidYMid slice"
@@ -262,7 +262,7 @@ export default function HeroSection({
           variants={itemVariants}
           className="text-stone-600 text-sm sm:text-lg leading-relaxed max-w-lg mx-auto font-medium"
         >
-          Microscopic painless dentistry, 45-min laser whitening, and German implants opposite the Taj Mahal.
+          Painless root canal (R.C.T), implant dentistry, cosmetic restorations, and in-house digital X-ray opposite the Taj Mahal.
         </motion.p>
 
         {/* Clear 2-Button + Subtle Link Action Row (Zero Clutter, Zero AI Labels) */}

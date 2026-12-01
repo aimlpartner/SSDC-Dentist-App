@@ -68,7 +68,7 @@ export default function Navbar({
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between gap-4">
-        {/* Clean Brand Wordmark */}
+        {/* Official SSDC Brand Lockup */}
         <button
           onClick={() => {
             setCurrentView('landing');
@@ -76,16 +76,18 @@ export default function Navbar({
           }}
           className="flex items-center gap-3 text-left group cursor-pointer focus:outline-none shrink-0"
         >
-          <div className="w-9 h-9 rounded-xl bg-[#7B1123] text-white flex items-center justify-center font-funky font-extrabold text-lg group-hover:bg-[#580B18] transition-colors">
-            S
-          </div>
+          <img
+            src="/images/clinic/ssdc%20logo.jpg"
+            alt="SSDC — Sapna Saurabh Dental Clinic"
+            className="w-11 h-11 rounded-xl object-cover border border-stone-200/90 bg-white shadow-xs group-hover:border-[#7B1123]/40 transition-colors shrink-0"
+          />
 
           <div className="flex flex-col leading-none">
             <span className="font-funky text-xl sm:text-2xl font-extrabold tracking-tight text-stone-950">
               SSDC
             </span>
-            <span className="text-[11px] font-medium text-stone-400 whitespace-nowrap mt-0.5">
-              Taj East Gate &middot; Agra
+            <span className="text-[11px] font-medium text-stone-500 whitespace-nowrap mt-0.5">
+              Sapna Saurabh Dental Clinic &middot; Agra
             </span>
           </div>
         </button>

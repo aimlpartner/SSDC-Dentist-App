@@ -714,7 +714,8 @@ export default function AdminDashboard({
                         </p>
 
                         <p className="text-xs text-stone-400 font-medium">
-                          {doc.qualification} &middot; {doc.roomNumber}
+                          {doc.qualification}
+                          {doc.registrationNumber ? ` · Reg. No. (${doc.registrationNumber})` : ''} &middot; {doc.roomNumber}
                         </p>
                       </div>
                     </div>

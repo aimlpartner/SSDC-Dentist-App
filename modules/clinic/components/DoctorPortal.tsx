@@ -152,8 +152,11 @@ export default function DoctorPortal({
                 <h1 className="font-funky font-extrabold text-2xl sm:text-4xl text-stone-950 tracking-tight leading-none">
                   {activeDoctor?.name}
                 </h1>
-                <span className="text-[10px] bg-[#D4AF37]/15 text-[#8F6B12] px-2 py-0.5 rounded font-bold uppercase tracking-wider">
+                <span className="text-[11px] font-bold text-[#8F6B12] tracking-wide">
                   {activeDoctor?.qualification}
+                  {activeDoctor?.registrationNumber
+                    ? ` · Reg. No. (${activeDoctor.registrationNumber})`
+                    : ''}
                 </span>
               </div>
 

@@ -71,7 +71,7 @@ export default function BookingModal({
 
   // Dental problem & Doctor
   const [problemCategory, setProblemCategory] = useState(
-    'Porcelain Smile Veneers (Per Tooth)'
+    DENTAL_PROCEDURES[0]?.name || 'Ultrasonic Scaling & Polishing'
   );
   const [problemDescription, setProblemDescription] = useState('');
   const [selectedDoctorId, setSelectedDoctorId] = useState(

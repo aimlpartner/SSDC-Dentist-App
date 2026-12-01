@@ -25,6 +25,7 @@ export interface Doctor {
   name: string;
   title: string;
   qualification: string;
+  registrationNumber?: string;
   specialty: string;
   experienceYears: number;
   bio: string;

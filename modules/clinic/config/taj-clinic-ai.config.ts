@@ -38,7 +38,9 @@ export function buildTajClinicAIConfig(doctors: Doctor[]): MedicalFacilityConfig
         id: d.id,
         name: d.name,
         title: d.title,
-        qualification: d.qualification,
+        qualification: d.registrationNumber
+          ? `${d.qualification} · Reg. No. (${d.registrationNumber})`
+          : d.qualification,
         specialty: d.specialty,
         experienceYears: d.experienceYears,
         consultationFeeINR: d.consultationFeeINR,

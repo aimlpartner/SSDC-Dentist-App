@@ -375,8 +375,11 @@ export default function ForeignClientPortal({
                       </span>
                     </div>
                     <p className="text-xs font-medium text-stone-400">
-                      {assignedDoctor?.qualification} &middot;{' '}
-                      {assignedDoctor?.experienceYears} Years Experience
+                      {assignedDoctor?.qualification}
+                      {assignedDoctor?.registrationNumber
+                        ? ` · Reg. No. (${assignedDoctor.registrationNumber})`
+                        : ''}{' '}
+                      &middot; {assignedDoctor?.experienceYears} Years Experience
                     </p>
                     <p className="text-xs sm:text-sm text-stone-600 leading-relaxed pt-1">
                       {assignedDoctor?.bio}

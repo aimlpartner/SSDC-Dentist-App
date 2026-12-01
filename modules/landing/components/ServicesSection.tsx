@@ -18,12 +18,21 @@ export default function ServicesSection({
 
   const categories = [
     'All',
-    'Cosmetic',
-    'Surgical & Restorative',
-    'Endodontics',
+    'Preventative & Gum Care',
+    'Restorative & RCT',
+    'Cosmetic & Smile',
+    'Surgical & Implants',
+    'Prosthodontics',
     'Orthodontics',
-    'Preventative',
+    'Diagnostics',
   ];
+
+  const formatFee = (priceUSD: number, priceINR: number) => {
+    if (selectedCurrency === 'INR') return `₹${priceINR.toLocaleString('en-IN')}`;
+    if (selectedCurrency === 'GBP') return `£${Math.round(priceUSD * 0.79).toLocaleString('en-GB')}`;
+    if (selectedCurrency === 'EUR') return `€${Math.round(priceUSD * 0.92).toLocaleString('de-DE')}`;
+    return `$${priceUSD.toLocaleString('en-US')}`;
+  };
 
   const filteredProcedures =
     activeCategory === 'All'
@@ -42,20 +51,23 @@ export default function ServicesSection({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
           transition={{ duration: 0.55 }}
-          className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-6 border-b border-stone-200"
+          className="flex flex-col gap-8 pb-6 border-b border-stone-200"
         >
           <div className="space-y-3 max-w-2xl">
             <div className="flex items-center gap-3 text-xs uppercase tracking-[0.22em] font-extrabold text-[#7B1123]">
               <span className="w-6 h-[2px] bg-[#D4AF37]" />
-              <span>Clinical Repertoire &amp; Tariff</span>
+              <span>Clinic Facilities &amp; Tariff</span>
             </div>
             <h2 className="font-funky text-3xl sm:text-5xl font-extrabold text-stone-950 tracking-tight leading-[1.04]">
-              Precision dental procedures.
+              Complete dental facilities under one roof.
             </h2>
+            <p className="text-stone-500 text-sm sm:text-base leading-relaxed">
+              From routine ultrasonic scaling and in-house digital X-ray to painless R.C.T, periodontal surgeries, implants, and orthodontic care.
+            </p>
           </div>
 
           {/* Minimalist Underline Filter Tabs (Zero Box Pills) */}
-          <div className="flex flex-wrap items-center gap-5 text-xs sm:text-sm font-bold">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-xs sm:text-sm font-bold">
             {categories.map((cat) => (
               <button
                 key={cat}
@@ -86,14 +98,14 @@ export default function ServicesSection({
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-30px' }}
-              transition={{ duration: 0.45, delay: idx * 0.04 }}
+              transition={{ duration: 0.45, delay: Math.min(idx * 0.03, 0.25) }}
               onClick={onOpenBooking}
               className="py-7 sm:py-9 group cursor-pointer grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-start lg:items-center hover:bg-stone-50/60 transition-colors px-2 sm:px-4 -mx-2 sm:-mx-4"
             >
               {/* Index & Category */}
               <div className="lg:col-span-2 flex lg:flex-col items-baseline gap-3 lg:gap-1">
                 <span className="font-funky text-sm font-extrabold text-[#D4AF37]">
-                  0{idx + 1}
+                  {String(idx + 1).padStart(2, '0')}
                 </span>
                 <span className="text-[11px] font-bold uppercase tracking-widest text-stone-400">
                   {proc.category}
@@ -128,9 +140,7 @@ export default function ServicesSection({
               <div className="lg:col-span-3 flex items-center justify-between lg:justify-end gap-6 w-full pt-2 lg:pt-0">
                 <div className="text-left lg:text-right">
                   <p className="font-funky font-extrabold text-2xl sm:text-3xl text-[#7B1123] tabular-nums leading-none">
-                    {selectedCurrency === 'USD'
-                      ? `$${proc.priceUSD}`
-                      : `₹${proc.priceINR.toLocaleString('en-IN')}`}
+                    {formatFee(proc.priceUSD, proc.priceINR)}
                   </p>
                   <span className="text-[11px] text-stone-400 font-medium">
                     vs. ${proc.ukPriceCompareUSD} UK / ${proc.usPriceCompareUSD} US

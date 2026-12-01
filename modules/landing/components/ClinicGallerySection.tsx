@@ -4,7 +4,12 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ArrowUpRight, ChevronLeft, ChevronRight, X } from 'lucide-react';
 
-type GalleryCategory = 'All' | 'Chairside Care' | 'Operatory' | 'Consultation';
+type GalleryCategory =
+  | 'All'
+  | 'Chairside Care'
+  | 'Happy Patients'
+  | 'Operatory'
+  | 'Consultation';
 
 interface GalleryPhoto {
   id: string;
@@ -12,7 +17,7 @@ interface GalleryPhoto {
   title: string;
   caption: string;
   category: Exclude<GalleryCategory, 'All'>;
-  featured?: boolean;
+  orientation: 'portrait' | 'landscape';
   objectPosition?: string;
 }
 
@@ -21,9 +26,9 @@ const GALLERY_PHOTOS: GalleryPhoto[] = [
     id: 'chair-sapna',
     src: '/images/clinic/dr-sapna-chair.jpg',
     title: 'Chairside Treatment with Dr. Sapna',
-    caption: 'Gentle restorative and endodontic care performed under overhead surgical illumination.',
+    caption: 'Gentle restorative and R.C.T care performed under overhead surgical illumination.',
     category: 'Chairside Care',
-    featured: true,
+    orientation: 'portrait',
     objectPosition: 'object-[50%_58%]',
   },
   {
@@ -32,15 +37,52 @@ const GALLERY_PHOTOS: GalleryPhoto[] = [
     title: 'Chairside Examination with Dr. Saurabh',
     caption: 'Precision clinical examination and painless chairside care for every patient.',
     category: 'Chairside Care',
-    featured: true,
+    orientation: 'portrait',
     objectPosition: 'object-[50%_18%]',
+  },
+  {
+    id: 'happy-chair-patient',
+    src: '/images/clinic/ssdc1.jpeg',
+    title: 'Comfort in the Chair',
+    caption: 'Dr. Sapna with a smiling international patient right beside our digital X-ray unit.',
+    category: 'Chairside Care',
+    orientation: 'portrait',
+    objectPosition: 'object-[50%_20%]',
+  },
+  {
+    id: 'international-guests-entrance',
+    src: '/images/clinic/ssdc2.jpeg',
+    title: 'International Guests at SSDC',
+    caption: 'Visiting patients with Dr. Sapna and Dr. Saurabh beneath the SSDC clinic emblem.',
+    category: 'Happy Patients',
+    orientation: 'portrait',
+    objectPosition: 'object-[50%_28%]',
+  },
+  {
+    id: 'happy-clients-group',
+    src: '/images/clinic/ssdc3.jpeg',
+    title: 'Smiling Clients with Our Doctors',
+    caption: 'Happy international patients celebrating their completed care with Dr. Sapna and Dr. Saurabh.',
+    category: 'Happy Patients',
+    orientation: 'landscape',
+    objectPosition: 'object-bottom',
+  },
+  {
+    id: 'primary-operatory-xray',
+    src: '/images/clinic/ssdc.jpeg',
+    title: 'Primary Chair & Digital X-ray',
+    caption: 'Ergonomic dental chair, overhead lamp, and wall-mounted Acteon X-Mind digital X-ray.',
+    category: 'Operatory',
+    orientation: 'landscape',
+    objectPosition: 'object-center',
   },
   {
     id: 'operatory-suite',
     src: '/images/clinic/operatory.jpg',
     title: 'Twin-Chair Dental Operatory',
-    caption: 'Sterile treatment room equipped with overhead lamps and digital delivery units.',
+    caption: 'Sterile multi-chair clinical room equipped with modern delivery units and air purification.',
     category: 'Operatory',
+    orientation: 'landscape',
     objectPosition: 'object-center',
   },
   {
@@ -49,6 +91,7 @@ const GALLERY_PHOTOS: GalleryPhoto[] = [
     title: 'One-on-One Consultation',
     caption: 'Dr. Sapna walking patients through every step of their treatment plan before starting.',
     category: 'Consultation',
+    orientation: 'landscape',
     objectPosition: 'object-center',
   },
   {
@@ -57,14 +100,16 @@ const GALLERY_PHOTOS: GalleryPhoto[] = [
     title: 'Dr. Saurabh & Dr. Sapna',
     caption: 'Co-founders at the SSDC Fatehabad Road consultation desk in Agra.',
     category: 'Consultation',
+    orientation: 'landscape',
     objectPosition: 'object-center',
   },
   {
-    id: 'reception-area',
-    src: '/images/clinic/reception-desk.jpg',
-    title: 'Consultation & Reception Desk',
-    caption: 'Calm patient lounge at Karim Complex, opposite Pizza Hut, Fatehabad Road.',
-    category: 'Operatory',
+    id: 'consultation-cabin',
+    src: '/images/clinic/WhatsApp%20Image%202026-11-29%20at%202.21.23%20PM.jpeg',
+    title: 'SSDC Consultation Cabin',
+    caption: 'Private counseling suite at Karim Complex, opposite Pizza Hut, Fatehabad Road.',
+    category: 'Consultation',
+    orientation: 'landscape',
     objectPosition: 'object-center',
   },
 ];
@@ -72,6 +117,7 @@ const GALLERY_PHOTOS: GalleryPhoto[] = [
 const CATEGORIES: GalleryCategory[] = [
   'All',
   'Chairside Care',
+  'Happy Patients',
   'Operatory',
   'Consultation',
 ];
@@ -120,8 +166,8 @@ export default function ClinicGallerySection() {
   const activePhoto =
     lightboxIndex !== null ? visiblePhotos[lightboxIndex] : null;
 
-  const chairsidePhotos = GALLERY_PHOTOS.filter((p) => p.featured);
-  const clinicSpacePhotos = GALLERY_PHOTOS.filter((p) => !p.featured);
+  const portraitPhotos = GALLERY_PHOTOS.filter((p) => p.orientation === 'portrait');
+  const landscapePhotos = GALLERY_PHOTOS.filter((p) => p.orientation === 'landscape');
 
   const renderPhotoFigure = (
     photo: GalleryPhoto,
@@ -161,7 +207,7 @@ export default function ClinicGallerySection() {
         <div className="space-y-0.5">
           <div className="flex items-center gap-2">
             <span className="font-funky text-xs font-extrabold text-[#D4AF37]">
-              0{idx + 1}
+              {String(idx + 1).padStart(2, '0')}
             </span>
             <h3
               className={`font-funky font-extrabold ${
@@ -208,7 +254,7 @@ export default function ClinicGallerySection() {
               Real care in the chair.
             </h2>
             <p className="text-stone-500 text-sm sm:text-base leading-relaxed">
-              A look inside our Fatehabad Road operatory suites, chairside treatments, and patient consultations.
+              Moments from our Fatehabad Road treatment chairs, international patient visits, digital X-ray operatory, and consultations.
             </p>
           </div>
 
@@ -242,33 +288,40 @@ export default function ClinicGallerySection() {
 
         {/* Unboxed Editorial Photography Grid */}
         {activeCategory === 'All' ? (
-          <div className="space-y-10 sm:space-y-12">
-            {/* Top Spotlight: Real Chairside Patient Care (Portrait Frames) */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-              {chairsidePhotos.map((photo, idx) =>
-                renderPhotoFigure(photo, idx, 'aspect-[4/4.2] sm:aspect-[5/5]')
+          <div className="space-y-12 sm:space-y-14">
+            {/* Row 1: 4 Portrait Frames (Chairside Treatment & Visiting Patients) */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {portraitPhotos.map((photo, idx) =>
+                renderPhotoFigure(photo, idx, 'aspect-[4/5]', true)
               )}
             </div>
 
-            {/* Supporting Strip: Operatory & Consultation Rooms (Natural Landscape Frames) */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {clinicSpacePhotos.map((photo, idx) =>
+            {/* Row 2 & 3: 6 Landscape Frames (Happy Clients, Operatory & Consultation Suites) */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10">
+              {landscapePhotos.map((photo, idx) =>
                 renderPhotoFigure(
                   photo,
-                  chairsidePhotos.length + idx,
-                  'aspect-[4/3]',
-                  true
+                  portraitPhotos.length + idx,
+                  'aspect-[4/3]'
                 )
               )}
             </div>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
+          <div
+            className={`grid grid-cols-1 sm:grid-cols-2 ${
+              visiblePhotos.length >= 3 ? 'lg:grid-cols-3' : ''
+            } gap-6 sm:gap-8`}
+          >
             {visiblePhotos.map((photo, idx) =>
               renderPhotoFigure(
                 photo,
                 idx,
-                photo.featured ? 'aspect-[4/4.2] sm:aspect-[5/5]' : 'aspect-[4/3]'
+                activeCategory === 'Chairside Care'
+                  ? 'aspect-[4/5]'
+                  : activeCategory === 'Happy Patients'
+                  ? 'aspect-[4/4]'
+                  : 'aspect-[4/3]'
               )
             )}
           </div>
